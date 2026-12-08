@@ -1,0 +1,41 @@
+{
+  "_about": "Placeholder thresholds for the demo. warnAt = where a check starts to look bad, badAt = where it is critical. 'better' says which direction is good. weight = how much it counts toward the overall score. {value} in a message is replaced with the live reading. To add a check, copy a block and pick a signal from: battery_pct, tether_left_pct, link_quality_pct, motor_current_a, temp_c, cpu_pct.",
+  "rules": [
+    {
+      "id": "battery", "label": "Battery", "signal": "battery_pct", "better": "higher",
+      "warnAt": 40, "badAt": 20, "weight": 3, "unit": "%", "decimals": 0,
+      "warn": "Battery is getting low ({value}). Start planning the way back.",
+      "bad": "Battery is critically low ({value}). Head back now."
+    },
+    {
+      "id": "tether", "label": "Tether", "signal": "tether_left_pct", "better": "higher",
+      "warnAt": 25, "badAt": 10, "weight": 3, "unit": "%", "decimals": 0,
+      "warn": "Tether is running short ({value} left). Avoid going much farther.",
+      "bad": "Tether is almost out ({value} left). Stop going forward."
+    },
+    {
+      "id": "link", "label": "Link", "signal": "link_quality_pct", "better": "higher",
+      "warnAt": 80, "badAt": 50, "weight": 3, "unit": "%", "decimals": 0,
+      "warn": "The tether link is weaker than usual ({value}).",
+      "bad": "The tether link is down or very weak ({value}). The robot may retrace on its own."
+    },
+    {
+      "id": "motors", "label": "Motors", "signal": "motor_current_a", "better": "lower",
+      "warnAt": 8, "badAt": 12, "weight": 2, "unit": " A", "decimals": 1,
+      "warn": "Motors are working hard ({value}). Something may be dragging.",
+      "bad": "Motor current is dangerously high ({value}). The robot may be stuck."
+    },
+    {
+      "id": "temp", "label": "Temperature", "signal": "temp_c", "better": "lower",
+      "warnAt": 55, "badAt": 70, "weight": 2, "unit": " °C", "decimals": 0,
+      "warn": "The robot is running warm ({value}). Give it a rest if you can.",
+      "bad": "The robot is overheating ({value}). Stop and let it cool."
+    },
+    {
+      "id": "cpu", "label": "Computer", "signal": "cpu_pct", "better": "lower",
+      "warnAt": 70, "badAt": 90, "weight": 1, "unit": "%", "decimals": 0,
+      "warn": "The onboard computer is busy ({value}).",
+      "bad": "The onboard computer is overloaded ({value}). Controls may lag."
+    }
+  ]
+}

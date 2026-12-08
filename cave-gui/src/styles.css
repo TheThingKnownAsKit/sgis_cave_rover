@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme="dark"] {
+  --bg: #0e0c0b;
+  --panel: #1a1614;
+  --line: #3a312c;
+  --cream: #efe6d2;
+  --dim: #b3a78f;
+  --scarlet: #d00000;
+  --ok: #cfe8b5;
+  --warn: #f2b134;
+  --stop: #ff8a7a;
+  --marker: #ff4d3d;
+  color-scheme: dark;
+}
+
+/* Night mode: red light only, so eyes stay dark-adapted. Status is told apart by icon and word. */
+[data-theme="red"] {
+  --bg: #050000;
+  --panel: #0f0202;
+  --line: #3d0a08;
+  --cream: #ff5a4a;
+  --dim: #b0382e;
+  --scarlet: #7a0000;
+  --ok: #ff5a4a;
+  --warn: #ff5a4a;
+  --stop: #ff5a4a;
+  --marker: #ffb3a8;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--cream);
+  font: 16px/1.45 "Segoe UI Variable", "Segoe UI", "Cantarell", system-ui, sans-serif;
+}
+
+/* Re-skin dockview with our tokens (loaded after dockview's own CSS). */
+.cave-dock {
+  --dv-background-color: var(--bg);
+  --dv-group-view-background-color: var(--panel);
+  --dv-tabs-and-actions-container-background-color: var(--bg);
+  --dv-activegroup-visiblepanel-tab-background-color: var(--panel);
+  --dv-activegroup-hiddenpanel-tab-background-color: var(--bg);
+  --dv-inactivegroup-visiblepanel-tab-background-color: var(--panel);
+  --dv-inactivegroup-hiddenpanel-tab-background-color: var(--bg);
+  --dv-activegroup-visiblepanel-tab-color: var(--cream);
+  --dv-activegroup-hiddenpanel-tab-color: var(--dim);
+  --dv-inactivegroup-visiblepanel-tab-color: var(--dim);
+  --dv-inactivegroup-hiddenpanel-tab-color: var(--dim);
+  --dv-tab-divider-color: var(--line);
+  --dv-separator-border: var(--line);
+  --dv-tabs-and-actions-container-font-size: 14px;
+}
+
+/* Command palette (cmdk) */
+[cmdk-overlay] { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); z-index: 49; }
+[cmdk-dialog] {
+  position: fixed; top: 14vh; left: 50%; transform: translateX(-50%);
+  width: min(640px, 92vw); z-index: 50;
+  background: var(--panel); color: var(--cream);
+  border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
+}
+[cmdk-input] {
+  width: 100%; padding: 14px 16px; font: inherit; font-size: 18px;
+  background: var(--bg); color: var(--cream); border: 0; border-bottom: 1px solid var(--line); outline: none;
+}
+[cmdk-list] { max-height: 50vh; overflow: auto; padding: 6px; }
+[cmdk-group-heading] { padding: 8px 10px 4px; font-size: 14px; font-weight: 600; color: var(--dim); }
+[cmdk-item] {
+  display: flex; justify-content: space-between; gap: 16px;
+  padding: 9px 10px; border-radius: 6px; cursor: pointer;
+}
+[cmdk-item][data-selected="true"] { background: var(--line); outline: 2px solid var(--cream); outline-offset: -2px; }
+[cmdk-item] kbd { font: 13px Consolas, "DejaVu Sans Mono", monospace; color: var(--dim); }
+[cmdk-empty] { padding: 16px; color: var(--dim); }
